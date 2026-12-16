@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priyansh Shakya</title>
+<meta name="description" content="Priyansh Shakya builds mobile and web apps with Flutter, FastAPI and AI agents. Projects, dates and links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{--bg:#f5f6f8;--surface:#fff;--ink:#14213d;--muted:#5b6478;--line:#d9dde6;--accent:#a8741f;--tag:#e9ecf3;--ivory:#fffdf5;
+--live:#1a7f4b;--test:#a8741f;--build:#2f5fd0;--idle:#7b8294}
+:root[data-theme="dark"]{--bg:#0e1320;--surface:#161d2e;--ink:#ecebe5;--muted:#9aa3b8;--line:#28314a;--accent:#e0b04f;--tag:#1f2840;
+--live:#5fcf94;--test:#e0b04f;--build:#8aa9ff;--idle:#8a93a8}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 "Instrument Sans",system-ui,sans-serif;
+padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);transition:background .2s,color .2s}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:880px;margin:0 auto;padding:0 1.25rem}
+#theme{position:fixed;top:calc(.9rem + env(safe-area-inset-top));right:1rem;z-index:5;width:2.6rem;height:2.6rem;border-radius:50%;
+border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-size:1.1rem}
+header{display:flex;gap:1.75rem;align-items:center;padding:4rem 0 2.5rem;border-bottom:1px solid var(--line)}
+.photo{flex:none;width:150px;height:150px;border-radius:50%;background:var(--tag);overflow:hidden;display:grid;place-items:center;
+font:700 3rem "Bricolage Grotesque",sans-serif;color:var(--accent)}
+.photo img{width:100%;height:100%;object-fit:cover}
+h1{font:700 clamp(2.2rem,6vw,3.4rem)/1.05 "Bricolage Grotesque",sans-serif;margin:0 0 .5rem;letter-spacing:-.02em}
+.tag{color:var(--muted);font-size:1.1rem;margin:0 0 1rem;max-width:34ch}
+.resume-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1.1rem;border:1px solid var(--line);border-radius:99px;background:var(--surface);text-decoration:none;font-size:.95rem;font-weight:600;margin-bottom:.6rem}
+.resume-btn:hover{border-color:var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:.5rem}
+.links a{padding:.5rem .75rem;border:1px solid var(--line);border-radius:99px;background:var(--surface);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.links a i{font-size:1.2rem}
+.links a:hover{border-color:var(--accent)}
+h2{font:700 1.5rem "Bricolage Grotesque",sans-serif;margin:3rem 0 1.5rem}
+.item{display:grid;grid-template-columns:118px 60px 1fr;gap:0 1rem;padding-bottom:2.25rem;position:relative}
+.date{text-align:right;color:var(--muted);font-size:.85rem;padding-top:.35rem;position:relative}
+.date::after{content:"";position:absolute;right:-.74rem;top:.7rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg);z-index:1}
+.item::before{content:"";position:absolute;left:calc(118px + .45rem);top:1rem;bottom:-.7rem;width:1px;background:var(--line)}
+.item:last-child::before{display:none}
+.logo{width:60px;height:60px;border-radius:14px;background:var(--tag);display:grid;place-items:center;overflow:hidden;
+font:700 1.4rem "Bricolage Grotesque",sans-serif;color:var(--accent);border:1px solid var(--line)}
+.logo img{width:100%;height:100%;object-fit:contain}
+.logo.ivory{background:var(--ivory)}
+.body h3{font:700 1.25rem/1.25 "Bricolage Grotesque",sans-serif;margin:.1rem 0 .15rem}
+.status{font-size:.88rem;font-weight:600;display:inline-flex;align-items:center;gap:.4rem;margin-bottom:.4rem}
+.status::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:currentColor}
+.live{color:var(--live)}.test{color:var(--test)}.build{color:var(--build)}.idle{color:var(--idle)}
+.body p{margin:.2rem 0 .7rem;max-width:62ch}
+.stack{display:flex;flex-wrap:wrap;gap:.35rem;padding:0;margin:0 0 .7rem;list-style:none}
+.stack li{background:var(--tag);border-radius:6px;padding:.1rem .55rem;font-size:.8rem;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:1rem;font-size:.92rem;font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0 3rem;color:var(--muted);font-size:.9rem}
+@media(max-width:640px){
+header{flex-direction:column;align-items:flex-start;padding-top:4.5rem}
+.item{grid-template-columns:60px 1fr;padding-left:1.4rem}
+.item::before{left:.3rem}
+.date{grid-column:1/-1;text-align:left;margin-bottom:.4rem}
+.date::after{right:auto;left:-1.4rem}
+.logo{grid-row:2}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<button id="theme" aria-label="Switch between light and dark theme">☾</button>
+<div class="wrap">
+<header>
+  <div class="photo" id="photo"><img src="assets/photo.jpg" alt="Priyansh Shakya" onerror="this.parentNode.textContent='PS'"></div>
+  <div>
+    <h1>Priyansh Shakya</h1>
+    <p class="tag">Somewhere between neural networks and backend systems—you'll find me.</p>
+    <a href="https://drive.google.com/file/d/1wIumrBtsl7kQJcjWt23YXYF05mmffMwE/view?usp=drivesdk"
+       class="resume-btn">
+      <i class="fa-solid fa-file-pdf"></i> Resume
+    </a>
+    <nav class="links" aria-label="Profiles">
+      <a href="https://github.com/Priyansh-Shakya"
+         aria-label="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+
+      <a href="https://www.linkedin.com/in/priyansh-shakya-a25459331/"
+         aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin"></i>
+      </a>
+
+      <a href="https://play.google.com/store/apps/dev?id=5314454300312717418"
+         aria-label="Google Play">
+        <i class="fa-brands fa-google-play"></i>
+      </a>
+
+      <a href="https://www.reddit.com/u/NextGen_Dev0/s/rcENqpZYsG"
+         aria-label="Reddit">
+        <i class="fa-brands fa-reddit"></i>
+      </a>
+
+      <a href="mailto:priyanshartshakya@gmail.com"
+         aria-label="Email">
+        <i class="fa-solid fa-envelope"></i>
+      </a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h2>Featured projects</h2>
+  <section id="featured"></section>
+  <h2>More projects</h2>
+  <section id="more"></section>
+</main>
+<footer>© 2026 Priyansh Shakya. More repositories are on <a href="https://github.com/Priyansh-Shakya?tab=repositories">GitHub</a>.</footer>
+</div>
+<script>
+// To add a project, add one object to FEATURED or MORE. Leave logo empty for a letter placeholder.
+const GH="https://github.com/Priyansh-Shakya/";
+const FEATURED=[
+{title:"Swaransh Academy",date:"Jun 2026 – Present",status:["live","Live on Google Play and web"],logo:"assets/swaransh_academy.png",ivory:true,
+ text:"Student management app for a real music and art academy. Its AI assistant follows roles: admins can query the whole database, everyone else gets admission help and general chat. Payments run on Razorpay. I’m now building live online classes.",
+ stack:["Flutter","FastAPI","Supabase","Sparse AI","Grok API","Razorpay"],
+ links:[["Google Play","https://play.google.com/store/apps/dev?id=5314454300312717418"],["Web app","https://swaransh-academy.web.app"],["Source",GH+"Swaransh_Academy"]]},
+{title:"AI Keyboard",date:"Nov 2026 – Present",status:["test","In Google Play closed testing"],logo:"assets/ai_keyboard.png",
+ text:"An Android keyboard with a built-in AI chat panel, so you get answers without leaving the app you’re typing in and can insert them with one tap. The clipboard keeps up to 100 items (Gboard keeps 5), and a cloud-synced panel holds notes and tasks.",
+ stack:["Kotlin","Android","Cloud sync"],links:[["Source",GH+"ai_keyboard"]]},
+{title:"Sparse AI",date:"Sep 2026 – Oct 2026",status:["live","Open source"],logo:"",
+ text:"An agent framework I wrote to learn how tools like LangGraph work. A Providers enum selects an adapter for OpenAI, Claude, Gemini and others, so you don’t install a separate SDK for each. It powers the assistant in Swaransh Academy.",
+ stack:["Python","uv","LLM adapters"],links:[["Source",GH+"Sparse-ai"]]},
+{title:"Tasks & Notes",date:"Jan 2026 – Jun 2026",status:["idle","On Google Play, server retired"],logo:"assets/todo_notes.png",
+ text:"Notes and to-do app with sign-in and sync, AI-generated notifications, and tone settings that change how they sound. I built it to learn full-stack development. The server is switched off, but the app is still listed.",
+ stack:["Flutter","FastAPI","Supabase","Hugging Face API"],links:[["Source",GH+"Todo_Notes_App"]]}
+];
+const MORE=[
+{title:"Role-play chatbot",date:"Dec 2026 – Present",status:["build","In development"],logo:"",
+ text:"Web chatbot app. Sign-in and the database are working; AI replies come next.",
+ stack:["JavaScript","FastAPI","Supabase"],links:[["Source",GH+"chatbot"]]},
+{title:"Air-Draw",date:"Dec 2026",status:["idle","Experiment"],logo:"",
+ text:"Android app that tracks your finger through the camera so you can draw in the air, with a small Python server.",
+ stack:["Kotlin","Python"],links:[["Source",GH+"Air-Draw"]]},
+{title:"Flutter toolkit",date:"May 2026 – Oct 2026",status:["live","Reusable templates"],logo:"",
+ text:"Starting points I pulled out of my own apps: a feature-first starter (Riverpod and Freezed), plus templates for Supabase auth, AdMob ads and a generic API layer.",
+ stack:["Flutter","Riverpod","Freezed"],
+ links:[["Starter",GH+"Flutter_Starter_Template"],["Auth",GH+"supabase_auth"],["Ads",GH+"ads_with_riverpod"],["API",GH+"generic_api_abstraction"]]},
+{title:"AI/ML notebooks",date:"May 2026",status:["idle","Learning log"],logo:"",
+ text:"Notebooks from learning machine learning: PyTorch, neural networks, transformers and LLM fine-tuning.",
+ stack:["Python","PyTorch","Jupyter"],links:[["Source",GH+"AIML-experiments-learning"]]},
+{title:"Attendance Manager",date:"Dec 2025 – May 2026",status:["idle","Not published"],logo:"",
+ text:"Daily attendance marking with reminders, statistics, and a view of future attendance. Works by day or by class.",
+ stack:["Flutter","Dart"],links:[["Source",GH+"Attendance_Manager_Flutter"]]},
+{title:"TokenX",date:"May 2026 – Jun 2026",status:["idle","Paused"],logo:"",
+ text:"A web platform idea for AI/ML learning, experiments and community discussion. I stopped after the first prototype and may return to it.",
+ stack:["Flutter web"],links:[["Source",GH+"TokenX"]]}
+];
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(id,list){
+ document.getElementById(id).innerHTML=list.map(p=>`
+ <article class="item">
+  <div class="date">${esc(p.date)}</div>
+  <div class="logo${p.ivory?" ivory":""}">${p.logo?`<img src="${p.logo}" alt="${esc(p.title)} logo">`:esc(p.title[0])}</div>
+  <div class="body">
+   <h3>${esc(p.title)}</h3>
+   <div class="status ${p.status[0]}">${esc(p.status[1])}</div>
+   <p>${esc(p.text)}</p>
+   <ul class="stack">${p.stack.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+   <div class="acts">${p.links.map(l=>`<a href="${l[1]}">${esc(l[0])}</a>`).join("")}</div>
+  </div>
+ </article>`).join("");
+}
+render("featured",FEATURED);render("more",MORE);
+const root=document.documentElement,btn=document.getElementById("theme");
+function setTheme(t){root.dataset.theme=t;btn.textContent=t==="dark"?"☀":"☾"}
+let saved=null;try{saved=localStorage.getItem("theme")}catch(e){}
+setTheme(saved||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+btn.onclick=()=>{const t=root.dataset.theme==="dark"?"light":"dark";setTheme(t);try{localStorage.setItem("theme",t)}catch(e){}};
+</script>
+</body>
+</html>
